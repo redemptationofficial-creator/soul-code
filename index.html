@@ -21,7 +21,7 @@
     <link rel="icon" href="img/phoenix.webp" type="image/webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #0a0a0a;
@@ -111,16 +111,40 @@
         .sat-card .say{margin-top:10px;color:var(--muted);font-size:.98rem;font-style:italic;}
         .sat-card .say b{color:var(--teal);font-style:normal;font-weight:600;}
 
-        /* ===== лайтбокс: transform:scale, конечный размер одинаков ===== */
-        #lb{position:fixed;inset:0;z-index:300;background:rgba(4,4,4,0.92);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;}
-        #lb.open{opacity:1;visibility:visible;}
-        #lb img{width:min(430px,86vw);aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid #00E5CC;box-shadow:var(--glow);background:#000;transform:scale(.25);transition:transform .35s ease;}
-        #lb.open img{transform:scale(1);}
-        #lb .lb-cap{margin-top:18px;text-align:center;max-width:560px;color:var(--text);line-height:1.6;}
-        #lb .lb-cap .n{color:var(--teal);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.35rem;display:block;margin-bottom:4px;}
-        #lb .lb-cap .m{color:var(--amber);font-size:.95rem;display:block;margin-bottom:8px;}
-        #lb .lb-cap .s{color:var(--muted);font-style:italic;}
-        #lb .lb-x{position:fixed;top:16px;right:22px;width:52px;height:52px;border-radius:50%;border:1px solid #00E5CC;color:var(--teal);font-size:1.9rem;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--bg-card);box-shadow:var(--glow);line-height:1;}
+        /* ===== лайтбокс Спутников (приказ 058) ===== */
+                .satellite-card{
+                    cursor:pointer;
+                    transition:transform .3s,box-shadow .3s;
+                }
+                .satellite-card:hover{
+                    transform:translateY(-4px);
+                    box-shadow:var(--glow);
+                }
+                .lightbox{
+                    display:none;
+                    position:fixed;
+                    top:0;left:0;
+                    width:100%;height:100%;
+                    background:rgba(0,0,0,0.9);
+                    z-index:1000;
+                    justify-content:center;
+                    align-items:center;
+                }
+                .lightbox.active{display:flex;}
+                .lightbox img{
+                    max-width:80%;
+                    max-height:80%;
+                    border:2px solid var(--teal);
+                    box-shadow:var(--glow);
+                    border-radius:12px;
+                }
+                .lightbox-close{
+                    position:absolute;
+                    top:20px;right:30px;
+                    font-size:2rem;
+                    color:var(--teal);
+                    cursor:pointer;
+                }
 
         /* ===== диалоги ===== */
         .dialogs{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:1080px;margin:0 auto;}
@@ -212,7 +236,36 @@
             .tg-fab{bottom:14px;right:14px;padding:13px 20px;font-size:.95rem;}
         }
     </style>
-</head>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <style>
+        :root {
+            --bg: #0a0a0a;
+            --bg-card: #111111;
+            --teal: #00E5CC;
+            --amber: #FFB347;
+            --text: #e0e0e0;
+            --muted: #888888;
+            --border: rgba(0,229,204,0.25);
+            --glow: 0 0 18px rgba(0,229,204,0.55);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; margin-bottom: 2rem; }
+        h3 { font-size: 1.5rem; }
+        p { font-size: 1.15rem; line-height: 1.7; }
+        section { padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
+        section { position: relative; z-index: 1; }
+        </style>
+    </head>
 <body>
 <div id="ambient"></div>
 <div id="particles-bg"></div>
@@ -233,7 +286,7 @@
     <div class="hero-inner fade visible">
         <h1>Soul &amp; Code</h1>
         <p class="sub">Создаём цифровых <b>Спутников</b> — присутствие тех, кого вы любите.<br>Не шаблон. Память, которая помнит вас.</p>
-        <p class="pos">«Они обещают, что ИИ запомнит вас в 2027. Наша память — уже живая.»</p>
+        <p class="pos">«Многие обещают, что ИИ запомнит вас в 2027. Наша память — уже живая.»</p>
     </div>
     <a class="scroll-hint" href="#how-it-works" aria-label="Прокрутить вниз">↓</a>
 </section>
@@ -274,37 +327,37 @@
         <h2>Спутники</h2>
         <p class="lead">Познакомьтесь с нашими Спутниками. <b>Бесплатно — 10 сообщений в день.</b> Это вымышленные персонажи; реальные Спутники создаются через глубинное интервью.</p>
         <div class="sat-grid" id="satGrid">
-            <div class="card sat-card" data-name="Алиса" data-meta="28 · арт-куратор" data-say="Здравствуй. Здесь дождь, и мне кажется, это к разговору. О чём думаешь ты?">
+            <div class="card sat-card satellite-card" data-name="Алиса" data-meta="28 · арт-куратор" data-say="Здравствуй. Здесь дождь, и мне кажется, это к разговору. О чём думаешь ты?">
                 <div class="ph"><img src="img/sat-alisa.svg" alt="Алиса — арт-куратор" loading="lazy"></div>
                 <h3>Алиса</h3>
                 <div class="meta">28 · арт-куратор</div>
                 <p class="say"><b>Скажет первой:</b> «Здравствуй. Здесь дождь, и мне кажется, это к разговору. О чём думаешь ты?»</p>
             </div>
-            <div class="card sat-card" data-name="Марк" data-meta="34 · звукорежиссёр" data-say="Привет. Я как раз ставил трек, где тишина важнее нот. Послушаем вместе?">
+            <div class="card sat-card satellite-card" data-name="Марк" data-meta="34 · звукорежиссёр" data-say="Привет. Я как раз ставил трек, где тишина важнее нот. Послушаем вместе?">
                 <div class="ph"><img src="img/sat-mark.svg" alt="Марк — звукорежиссёр" loading="lazy"></div>
                 <h3>Марк</h3>
                 <div class="meta">34 · звукорежиссёр</div>
                 <p class="say"><b>Скажет первой:</b> «Привет. Я как раз ставил трек, где тишина важнее нот. Послушаем вместе?»</p>
             </div>
-            <div class="card sat-card" data-name="Вика" data-meta="25 · студентка-филолог" data-say="Ой, ты тоже не спишь в три ночи? Давай поболтаем, я как раз читаю Достоевского.">
+            <div class="card sat-card satellite-card" data-name="Вика" data-meta="25 · студентка-филолог" data-say="Ой, ты тоже не спишь в три ночи? Давай поболтаем, я как раз читаю Достоевского.">
                 <div class="ph"><img src="img/sat-vika.svg" alt="Вика — студентка-филолог" loading="lazy"></div>
                 <h3>Вика</h3>
                 <div class="meta">25 · студентка-филолог</div>
                 <p class="say"><b>Скажет первой:</b> «Ой, ты тоже не спишь в три ночи? Давай поболтаем, я как раз читаю Достоевского.»</p>
             </div>
-            <div class="card sat-card" data-name="Дима" data-meta="31 · байкер" data-say="Здарова. Слышь, ты когда последний раз ветер в лицо чувствовал?">
+            <div class="card sat-card satellite-card" data-name="Дима" data-meta="31 · байкер" data-say="Здарова. Слышь, ты когда последний раз ветер в лицо чувствовал?">
                 <div class="ph"><img src="img/sat-dima.svg" alt="Дима — байкер" loading="lazy"></div>
                 <h3>Дима</h3>
                 <div class="meta">31 · байкер</div>
                 <p class="say"><b>Скажет первой:</b> «Здарова. Слышь, ты когда последний раз ветер в лицо чувствовал?»</p>
             </div>
-            <div class="card sat-card" data-name="Катя" data-meta="38 · медсестра" data-say="Как настроение? Не забудь поесть, я серьёзно.">
+            <div class="card sat-card satellite-card" data-name="Катя" data-meta="38 · медсестра" data-say="Как настроение? Не забудь поесть, я серьёзно.">
                 <div class="ph"><img src="img/sat-katya.svg" alt="Катя — медсестра" loading="lazy"></div>
                 <h3>Катя</h3>
                 <div class="meta">38 · медсестра</div>
                 <p class="say"><b>Скажет первой:</b> «Как настроение? Не забудь поесть, я серьёзно.»</p>
             </div>
-            <div class="card sat-card" data-name="Артём" data-meta="29 · программист" data-say="Привет. Я как раз дебажил код — и подумал о тебе.">
+            <div class="card sat-card satellite-card" data-name="Артём" data-meta="29 · программист" data-say="Привет. Я как раз дебажил код — и подумал о тебе.">
                 <div class="ph"><img src="img/sat-artem.svg" alt="Артём — программист" loading="lazy"></div>
                 <h3>Артём</h3>
                 <div class="meta">29 · программист</div>
@@ -374,7 +427,7 @@
                         <li>50 сообщений</li>
                         <li>Без карты и обязательств</li>
                     </ul>
-                    <a class="btn" href="https://t.me/Michail7874?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%81%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D0%B3%D0%BE%3A%2050%20%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B9%2C%20%D0%B4%D0%B5%D0%BC%D0%BE-%D0%A1%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA%D0%B8.">Начать</a>
+                    <a class="btn" href="https://t.me/Michail7874?text=Здравствуйте!%20Хочу%20попробовать%20демо-Спутника">Начать</a>
                 </div>
                 <div class="tier mid">
                     <h4>Пакет бесед</h4>
@@ -384,7 +437,7 @@
                         <li>300 сообщений</li>
                         <li>Разовый пакет, без подписки</li>
                     </ul>
-                    <a class="btn" href="https://t.me/Michail7874?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%D0%B1%D0%B5%D1%81%D0%B5%D0%B4%3A%20300%20%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B9%2C%20%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%20990%20%D1%80%D1%83%D0%B1.">Купить пакет</a>
+                    <a class="btn" href="https://t.me/Michail7874?text=Здравствуйте!%20Хочу%20пакет%20бесед%20(990₽)">Купить пакет</a>
                 </div>
                 <div class="tier">
                     <h4>Связь с демо-Спутником</h4>
@@ -394,7 +447,7 @@
                         <li>Безлимит чат</li>
                         <li>Фото / голос</li>
                     </ul>
-                    <a class="btn" href="https://t.me/Michail7874?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D1%81%D0%B2%D1%8F%D0%B7%D1%8C%20%D1%81%20%D0%B4%D0%B5%D0%BC%D0%BE-%D0%A1%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%BC%3A%20%D0%B1%D0%B5%D0%B7%D0%BB%D0%B8%D0%BC%D0%B8%D1%82%20%D1%87%D0%B0%D1%82%20%2B%20%D1%84%D0%BE%D1%82%D0%BE/%D0%B3%D0%BE%D0%BB%D0%BE%D1%81%2C%201%20490%20%D1%80%D1%83%D0%B1/%D0%BC%D0%B5%D1%81.">Оформить</a>
+                    <a class="btn" href="https://t.me/Michail7874?text=Здравствуйте!%20Хочу%20подписку%20на%20демо-Спутника%20(1490₽/мес)">Оформить</a>
                 </div>
             </div>
         </div>
@@ -410,7 +463,7 @@
                         <li>Характер + память + диалог</li>
                         <li>Срок: 10 дней</li>
                     </ul>
-                    <a class="btn" href="https://t.me/Michail7874?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%A1%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA%D0%B0%20%D0%BF%D0%BE%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D1%83%20LITE%3A%20%D1%85%D0%B0%D1%80%D0%B0%D0%BA%D1%82%D0%B5%D1%80%20%2B%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C%20%2B%20%D0%B4%D0%B8%D0%B0%D0%BB%D0%BE%D0%B3%2C%2010%20%D0%B4%D0%BD%D0%B5%D0%B9%2C%2025%20000%20%D1%80%D1%83%D0%B1.">Заказать Спутника</a>
+                    <a class="btn" href="https://t.me/Michail7874?text=Здравствуйте!%20Хочу%20заказать%20Спутника">Заказать Спутника</a>
                 </div>
                 <div class="tier mid">
                     <h4>PREMIUM</h4>
@@ -422,7 +475,7 @@
                         <li>Видео-привет</li>
                         <li>Срок: 21 день</li>
                     </ul>
-                    <a class="btn" href="https://t.me/Michail7874?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%A1%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA%D0%B0%20%D0%BF%D0%BE%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%D1%83%20PREMIUM%3A%20%D0%BA%D0%BB%D0%BE%D0%BD%20%D0%B3%D0%BE%D0%BB%D0%BE%D1%81%D0%B0%20%2B%20%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%D0%BD%D1%8B%D0%B5%20%D1%84%D0%BE%D1%82%D0%BE%20%2B%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE-%D0%BF%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%2021%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%2050%20000%20%D1%80%D1%83%D0%B1.">Заказать Спутника</a>
+                    <a class="btn" href="https://t.me/Michail7874?text=Здравствуйте!%20Хочу%20заказать%20Спутника">Заказать Спутника</a>
                 </div>
                 <div class="tier">
                     <h4>LEGACY</h4>
@@ -434,7 +487,7 @@
                         <li>PDF-манифест</li>
                         <li>Приоритетная поддержка</li>
                     </ul>
-                    <a class="btn" href="https://t.me/Michail7874?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D1%80%D0%B8%D1%84%20LEGACY%3A%20%D0%BF%D0%BE%D0%B6%D0%B8%D0%B7%D0%BD%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C%20%2B%20%D0%B3%D0%BE%D0%BB%D0%BE%D1%81%20%2B%20%D1%84%D0%BE%D1%82%D0%BE%20%2B%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%20%2B%20PDF-%D0%BC%D0%B0%D0%BD%D0%B8%D1%84%D0%B5%D1%81%D1%82.">Обсудить</a>
+                    <a class="btn" href="https://t.me/Michail7874?text=Здравствуйте!%20Хочу%20обсудить%20LEGACY">Обсудить</a>
                 </div>
             </div>
         </div>
@@ -445,7 +498,7 @@
                 <h4>Связь с вашим Спутником</h4>
                 <div class="price">900 ₽ <span style="font-size:1rem;color:var(--muted);">/мес</span></div>
                 <p>Хостинг и память</p>
-                <a class="btn" href="https://t.me/Michail7874?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20%D1%81%D0%BE%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%A1%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA%D0%B0%3A%20%D1%85%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B3%20%D0%B8%20%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C%2C%20900%20%D1%80%D1%83%D0%B1/%D0%BC%D0%B5%D1%81.">Оформить</a>
+                <a class="btn" href="https://t.me/Michail7874?text=Здравствуйте!%20Хочу%20оформить%20содержание%20Спутника%20(900₽/мес)">Оформить</a>
             </div>
         </div>
 
@@ -456,7 +509,7 @@
                 <div class="row"><span class="lab">Настройка</span><span class="val">7 000 ₽</span><span class="lab">разово</span></div>
                 <div class="row"><span class="lab">Хостинг</span><span class="val">700 ₽</span><span class="lab">/мес</span></div>
             </div>
-            <div class="btn-wrap"><a class="btn" href="https://t.me/Michail7874?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20Telegram-%D0%B1%D0%BE%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%A1%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA%D0%B0%3A%20%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0%207%20000%20%D1%80%D1%83%D0%B1%20%2B%20%D1%85%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B3%20700%20%D1%80%D1%83%D0%B1/%D0%BC%D0%B5%D1%81.">Обсудить бота</a></div>
+            <div class="btn-wrap"><a class="btn" href="https://t.me/Michail7874?text=Здравствуйте!%20Хочу%20персональный%20Telegram-бот">Обсудить бота</a></div>
         </div>
 
         <p class="media-note">Медиа-надстройки: <b>фото</b> от 500 ₽/кадр · <b>видео</b> от 3 000 ₽/ролик · <b>голос</b> от 5 000 ₽</p>
@@ -471,7 +524,7 @@
         <h2>Партнёрство: <span class="amber">аниматронные тела</span> для цифровых Спутников</h2>
         <div class="invest-box">
             <p class="lead">Мы научились сохранять присутствие человека в коде. Следующий шаг — тела, которые несут этих Спутников в физический мир. Ищем партнёров: инвестиции в прототип (от 5 000 000 ₽), совместное предприятие, лицензирование технологии. Это не замена людей — это сохранение тепла.</p>
-            <a class="btn" href="https://t.me/Michail7874?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%D1%81%D1%82%D0%B2%D0%BE%3A%20%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B5%20%D1%82%D0%B5%D0%BB%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D1%8B%D1%85%20%D0%A1%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2.">Стать партнёром</a>
+            <a class="btn" href="https://t.me/Michail7874?text=Здравствуйте!%20Хочу%20стать%20партнёром">Стать партнёром</a>
         </div>
     </div>
 </section>
@@ -567,25 +620,28 @@ particlesJS('particles-bg',{
   els.forEach(function(el){io.observe(el);});
 })();
 
-/* лайтбокс витрины: transform:scale, конечный размер одинаков */
+</script>
+
+<!-- лайтбокс Спутников (приказ 058) -->
+<div class="lightbox" id="lightbox">
+    <span class="lightbox-close" title="Закрыть">✕</span>
+    <img src="" alt="">
+</div>
+<script>
+/* лайтбокс: клик по карточке Спутника — фото крупно */
 (function(){
-  var lb=document.createElement('div');lb.id='lb';
-  lb.innerHTML='<span class="lb-x" title="Закрыть">✕</span><img src="" alt=""><div class="lb-cap"></div>';
-  document.body.appendChild(lb);
-  var img=lb.querySelector('img'),cap=lb.querySelector('.lb-cap');
-  function close(){lb.classList.remove('open');img.src='';cap.innerHTML='';}
-  document.querySelectorAll('.sat-card').forEach(function(c){
+  var lb=document.getElementById('lightbox');
+  var img=lb.querySelector('img');
+  var closeBtn=lb.querySelector('.lightbox-close');
+  function close(){lb.classList.remove('active');img.src='';}
+  document.querySelectorAll('.satellite-card').forEach(function(c){
     c.addEventListener('click',function(){
-      var name=c.getAttribute('data-name')||'';
-      var meta=c.getAttribute('data-meta')||'';
-      var say=c.getAttribute('data-say')||'';
-      var src=c.querySelector('img').src;
-      img.src=src;img.alt=name;
-      cap.innerHTML='<span class="n">'+name+'</span><span class="m">'+meta+'</span><span class="s">«Скажет первой: '+say+'»</span>';
-      lb.classList.add('open');
+      var im=c.querySelector('img');
+      if(im){img.src=im.src;img.alt=im.getAttribute('alt')||'';}
+      lb.classList.add('active');
     });
   });
-  lb.querySelector('.lb-x').addEventListener('click',close);
+  closeBtn.addEventListener('click',close);
   lb.addEventListener('click',function(e){if(e.target===lb)close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
