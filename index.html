@@ -26,7 +26,7 @@
         :root {
             --bg: #0a0a0a;
             --bg-card: #111111;
-            --teal: #00E5CC;
+            --teal: #5CE1E6;
             --amber: #FFB347;
             --text: #e0e0e0;
             --muted: #888888;
@@ -226,6 +226,41 @@
         .tg-fab{position:fixed;bottom:20px;right:20px;z-index:250;background:#00E5CC;color:#06130f;font-family:'Inter',sans-serif;font-weight:700;font-size:1.02rem;text-decoration:none;padding:15px 24px;border-radius:50px;box-shadow:var(--glow);transition:all .3s ease;}
         .tg-fab:hover{box-shadow:var(--glow-strong);transform:translateY(-3px);}
 
+        /* ===== живая "душа" в hero (приказ 066) ===== */
+        .soul-orb{
+            position:relative;
+            width:200px;
+            height:200px;
+            margin:3rem auto;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .orb-core{
+            width:80px;
+            height:80px;
+            background:radial-gradient(circle,var(--teal) 0%,transparent 70%);
+            border-radius:50%;
+            animation:pulse 3s ease-in-out infinite;
+        }
+        .orb-ring{
+            position:absolute;
+            width:120px;
+            height:120px;
+            border:2px solid rgba(94,225,230,0.3);
+            border-radius:50%;
+            animation:expand 3s ease-out infinite;
+        }
+        .orb-ring.delay{animation-delay:1.5s;}
+        @keyframes pulse{0%,100%{transform:scale(1);opacity:.8;}50%{transform:scale(1.2);opacity:1;}}
+        @keyframes expand{0%{transform:scale(.8);opacity:1;}100%{transform:scale(2);opacity:0;}}
+
+        /* ===== типографика editorial (приказ 066.3) ===== */
+        h1{font-size:4rem;letter-spacing:-0.02em;line-height:1.1;}
+        .subtitle{font-size:1.5rem;font-weight:300;letter-spacing:.01em;color:var(--muted);}
+        .hero-inner h1{letter-spacing:-0.02em;line-height:1.1;}
+        .hero-inner .sub{font-weight:300;letter-spacing:.01em;}
+
         /* lucide-иконки (правка 063.8) */
         .tier ul li i,.tier-line3 i,.panel .row i,.legal-links i,.music-links i,.tg-fab i{display:inline-block;vertical-align:-0.14em;margin-right:.35em;}
         .tier ul li:has(> i:first-child)::before{content:'';}
@@ -249,7 +284,7 @@
         :root {
             --bg: #0a0a0a;
             --bg-card: #111111;
-            --teal: #00E5CC;
+            --teal: #5CE1E6;
             --amber: #FFB347;
             --text: #e0e0e0;
             --muted: #888888;
@@ -272,7 +307,7 @@
         section { padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
         section { position: relative; z-index: 1; }
         </style>
-    <canvas id="neural" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; opacity:0.3;"></canvas>
+    <canvas id="neural" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; opacity:0.2;"></canvas>
     <script>
     const canvas = document.getElementById('neural');
     const ctx = canvas.getContext('2d');
@@ -303,7 +338,7 @@
         if (p.y < 0 || p.y > height) p.vy *= -1;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = '#00E5CC';
+        ctx.fillStyle = '#5CE1E6';
         ctx.fill();
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
@@ -349,6 +384,11 @@
         <h1>Soul <span style="color: var(--amber); font-weight: 700;">&amp;</span> Code</h1>
         <p class="sub">Создаём цифровых <b>Спутников</b> — присутствие тех, кого вы любите.<br>Не шаблон. Память, которая помнит вас.</p>
         <p class="pos">«Многие обещают, что ИИ запомнит вас в 2027. Наша память — уже живая.»</p>
+        <div class="soul-orb">
+            <div class="orb-core"></div>
+            <div class="orb-ring"></div>
+            <div class="orb-ring delay"></div>
+        </div>
     </div>
     <a class="scroll-hint" href="#how-it-works" aria-label="Прокрутить вниз">↓</a>
 </section>
