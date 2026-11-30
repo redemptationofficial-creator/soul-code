@@ -22,43 +22,43 @@ header{position:fixed;top:0;left:0;width:100%;z-index:100;display:flex;align-ite
 .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,13,20,.55),rgba(6,13,20,.35) 45%,rgba(6,13,20,.96));}
 .hero-inner{position:relative;z-index:2;max-width:900px;padding:0 24px;text-align:center;}
 .hero-inner h1{font-size:4.4rem;color:#fff;text-shadow:0 0 40px rgba(0,229,204,0.45);}
-.eyebrow{font-family:'Space Grotesk';letter-spacing:4px;font-size:.95rem;color:var(--teal);text-transform:uppercase;margin-bottom:1.2rem;}
+.eyebrow{font-family:'Space Grotesk',sans-serif;letter-spacing:4px;font-size:.95rem;color:var(--teal);text-transform:uppercase;margin-bottom:1.2rem;}
 .hero-inner .sub{margin-top:1.4rem;font-size:1.6rem;color:#fff;font-weight:400;}.hero-inner .sub b{color:var(--teal);}
 .hero-inner .pos{margin-top:1rem;font-style:italic;font-size:1.3rem;color:var(--teal);}
 .hero-btns{margin-top:2rem;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-.btn{display:inline-block;padding:16px 36px;border-radius:10px;background:linear-gradient(135deg,#00E5CC,#00B8A9);color:#06130f;font-weight:700;font-size:1.2rem;text-decoration:none;transition:all .3s ease;box-shadow:0 0 14px rgba(0,229,204,0.35);}
-.btn:hover{box-shadow:var(--glow-strong);transform:translateY(-2px);}
-.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal);box-shadow:none;}
-.btn.ghost:hover{box-shadow:var(--glow);}
 .scroll-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:var(--teal);font-size:2rem;text-decoration:none;animation:bounce 1.8s infinite;z-index:2;}
 @keyframes bounce{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,10px);}}
 section{padding:84px 0;position:relative;z-index:1;border-top:1px solid var(--border);}
 section h2{text-align:center;margin-bottom:1.4rem;}
 .lead{text-align:center;max-width:760px;margin:0 auto 2.4rem;color:var(--muted);font-size:1.35rem;}.lead b{color:var(--teal);}
 .fade{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}.fade.visible{opacity:1;transform:none;}
+.btn{display:inline-block;padding:16px 36px;border-radius:10px;background:linear-gradient(135deg,#00E5CC,#00B8A9);color:#06130f;font-weight:700;font-size:1.2rem;text-decoration:none;transition:all .3s ease;box-shadow:0 0 14px rgba(0,229,204,0.35);}
+.btn:hover{box-shadow:var(--glow-strong);transform:translateY(-2px);}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal);box-shadow:none;}.btn.ghost:hover{box-shadow:var(--glow);}
 .card,.dialog-card,.tier,.panel{background:var(--bg-card);border:1px solid var(--border);box-shadow:var(--glow);border-radius:14px;transition:all .3s ease;}
 .card:hover,.dialog-card:hover,.tier:hover,.panel:hover{box-shadow:var(--glow-strong);transform:translateY(-4px);}
 .expandable{cursor:pointer;}.expandable .more{max-height:0;overflow:hidden;opacity:0;transition:max-height .6s ease,opacity .5s ease;}.expandable.open .more{max-height:800px;opacity:1;}
 .expandable .more p{color:var(--text);font-size:1.2rem;margin-top:.7rem;}.expandable .more p:first-child{border-top:1px dashed var(--border);padding-top:1rem;}
 .more-hint{display:block;margin-top:.9rem;color:var(--teal);font-size:1.05rem;letter-spacing:1px;}.more-hint::after{content:' more ↓';}.expandable.open .more-hint::after{content:' collapse ↑';}
 .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1080px;margin:0 auto;}
-.card{padding:28px;}.card .num{font-family:'Space Grotesk';color:var(--teal);font-size:1.05rem;letter-spacing:4px;display:block;margin-bottom:.8rem;}.card h3{margin-bottom:.9rem;font-size:1.5rem;}.card p{color:var(--muted);font-size:1.2rem;}.card p b{color:var(--text);}
+.card{padding:28px;}.card .num{font-family:'Space Grotesk',sans-serif;color:var(--teal);font-size:1.05rem;letter-spacing:4px;display:block;margin-bottom:.8rem;}.card h3{margin-bottom:.9rem;font-size:1.5rem;}.card p{color:var(--muted);font-size:1.2rem;}.card p b{color:var(--text);}
 .sat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1080px;margin:0 auto;}
 .sat-card{padding:14px 14px 18px;cursor:zoom-in;}.sat-card .ph{width:100%;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#000;}
 .sat-card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;}.sat-card:hover .ph img{transform:scale(1.04);}
 .sat-card h3{margin-top:14px;font-size:1.4rem;}.sat-card .meta{color:var(--amber);font-size:1.1rem;margin-top:2px;}
 .sat-card .say{margin-top:10px;color:var(--muted);font-size:1.15rem;font-style:italic;}.sat-card .say b{color:var(--teal);font-style:normal;}
+.satellite-card{cursor:pointer;transition:transform .3s,box-shadow .3s;}.satellite-card:hover{transform:translateY(-4px);box-shadow:var(--glow);}
 .lightbox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:1000;justify-content:center;align-items:center;}.lightbox.active{display:flex;}
 .lightbox img{max-width:80%;max-height:80%;border:2px solid var(--teal);box-shadow:var(--glow);border-radius:12px;}.lightbox-close{position:absolute;top:20px;right:30px;font-size:2rem;color:var(--teal);cursor:pointer;}
 .dialogs{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:1080px;margin:0 auto;}
-.dialog-card{padding:24px;}.dialog-card h3{font-family:'Space Grotesk';color:var(--teal);font-size:1.3rem;margin-bottom:14px;}
-.msg{border-radius:12px;padding:14px 16px;margin-bottom:10px;max-width:94%;font-size:1.15rem;line-height:1.6;}.msg .t{display:block;color:var(--muted);font-size:.95rem;margin-bottom:4px;}
+.dialog-card{padding:24px;}.dialog-card h3{font-family:'Space Grotesk',sans-serif;color:var(--teal);font-size:1.3rem;margin-bottom:14px;}
+.msg{border-radius:12px;padding:14px 16px;margin-bottom:10px;max-width:94%;font-size:1.2rem;line-height:1.6;}.msg .t{display:block;color:var(--muted);font-size:.95rem;margin-bottom:4px;}
 .msg.user{background:rgba(255,255,255,0.05);color:#fff;}.msg.sat{background:rgba(0,229,204,0.08);border:1px solid rgba(0,229,204,0.18);color:#fff;margin-left:auto;}
 .msg .neon{color:var(--teal);text-shadow:0 0 12px rgba(0,229,204,0.6);}
 .price-line{margin-bottom:2.6rem;}.price-line h3{text-align:center;color:var(--teal);font-size:1.75rem;margin-bottom:1.3rem;}
 .tiers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1080px;margin:0 auto;}
 .tier{padding:26px;display:flex;flex-direction:column;text-align:center;}.tier.mid{border-color:var(--teal);}
-.tier h4{font-family:'Space Grotesk';font-size:1.4rem;color:#fff;}.tier .price{font-family:'Space Grotesk';font-size:2.3rem;color:var(--teal);text-shadow:var(--glow);margin:.5rem 0 .4rem;}
+.tier h4{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;color:#fff;}.tier .price{font-family:'Space Grotesk',sans-serif;font-size:2.3rem;color:var(--teal);text-shadow:var(--glow);margin:.5rem 0 .4rem;}
 .tier .period{color:var(--muted);font-size:1.05rem;margin-bottom:1rem;}.tier ul{list-style:none;margin-bottom:1.3rem;flex-grow:1;text-align:left;}
 .tier ul li{padding:.35rem 0;font-size:1.15rem;color:var(--muted);display:flex;align-items:flex-start;}.tier ul li::before{content:'▸';color:var(--teal);margin-right:9px;}
 .tier .btn{align-self:center;font-size:1.05rem;padding:13px 28px;}
@@ -66,7 +66,7 @@ section h2{text-align:center;margin-bottom:1.4rem;}
 .panel{padding:30px;max-width:900px;margin:0 auto 1.6rem;}.panel h3{color:var(--teal);font-size:1.55rem;margin-bottom:.8rem;text-align:center;}
 .panel .desc{color:var(--muted);font-size:1.15rem;max-width:720px;margin:0 auto 1.2rem;text-align:center;}
 .panel .rows{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-bottom:1.3rem;}.panel .row{text-align:center;}
-.panel .row .lab{color:var(--muted);font-size:1rem;display:block;}.panel .row .val{font-family:'Space Grotesk';color:var(--teal);font-size:1.6rem;text-shadow:var(--glow);}.panel .btn-wrap{text-align:center;}
+.panel .row .lab{color:var(--muted);font-size:1rem;display:block;}.panel .row .val{font-family:'Space Grotesk',sans-serif;color:var(--teal);font-size:1.6rem;text-shadow:var(--glow);}.panel .btn-wrap{text-align:center;}
 .media-note{max-width:760px;margin:0 auto 2rem;text-align:center;border:1px solid var(--border);border-radius:12px;padding:16px 20px;color:var(--muted);background:var(--bg-card);font-size:1.15rem;}.media-note b{color:var(--amber);}
 .positioning{max-width:780px;margin:1.2rem auto 0;text-align:center;font-style:italic;color:var(--text);border-left:3px solid var(--teal);border-right:3px solid var(--teal);padding:18px 26px;background:rgba(0,229,204,0.04);border-radius:12px;font-size:1.2rem;}
 .invest-box{max-width:820px;margin:0 auto;text-align:center;}
@@ -80,6 +80,14 @@ section h2{text-align:center;margin-bottom:1.4rem;}
 .faq-item summary{cursor:pointer;padding:16px 22px;font-family:'Space Grotesk';font-weight:600;color:#fff;font-size:1.2rem;list-style:none;position:relative;}
 .faq-item summary::-webkit-details-marker{display:none;}.faq-item summary:after{content:'+';position:absolute;right:22px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:1.4rem;}
 .faq-item[open] summary:after{content:'−';}.faq-item p{padding:0 22px 18px;color:var(--muted);font-size:1.15rem;}
+.music-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1080px;margin:0 auto;}
+.track{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:18px;transition:all .3s ease;}
+.track:hover{box-shadow:var(--glow);transform:translateY(-2px);}
+.track .t-title{color:var(--teal);font-size:1.15rem;font-weight:600;margin-bottom:4px;}
+.track .t-author{color:var(--amber);font-size:.95rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.track .t-note{color:var(--muted);font-size:.9rem;font-style:italic;margin-bottom:10px;}
+.track audio,.track video{width:100%;border-radius:8px;}
+.track video{max-height:180px;background:#000;}
 footer{padding:52px 0 110px;text-align:center;color:var(--muted);font-size:1.1rem;line-height:1.9;border-top:1px solid var(--border);background:#081018;}
 footer a{color:var(--teal);text-decoration:none;}.legal-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:1.6rem;}
 .legal-links a{padding:7px 16px;border:1px solid var(--border);border-radius:30px;font-size:1rem;}
@@ -92,7 +100,7 @@ footer a{color:var(--teal);text-decoration:none;}.legal-links{display:flex;justi
 .orb-ring{position:absolute;width:100px;height:100px;border:2px solid rgba(94,225,230,0.3);border-radius:50%;animation:expand 3s ease-out infinite;}.orb-ring.delay{animation-delay:1.5s;}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.8;}50%{transform:scale(1.2);opacity:1;}}
 @keyframes expand{0%{transform:scale(.8);opacity:1;}100%{transform:scale(2);opacity:0;}}
-@media(max-width:860px){body{font-size:1.15rem;}h1{font-size:2.6rem;}.hero-inner h1{font-size:2.8rem;}h2{font-size:2.2rem;}.how-grid,.sat-grid,.tiers-grid,.dialogs,.clubs{grid-template-columns:1fr;}}
+@media(max-width:860px){body{font-size:1.15rem;}h1{font-size:2.6rem;}.hero-inner h1{font-size:2.8rem;}h2{font-size:2.2rem;}.how-grid,.sat-grid,.tiers-grid,.dialogs,.clubs,.music-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -105,7 +113,7 @@ footer a{color:var(--teal);text-decoration:none;}.legal-links{display:flex;justi
 <section class="hero" id="top">
 <div class="hero-bg"><img src="img/hero.webp" alt="Soul &amp; Code"></div>
 <div class="hero-inner fade visible">
-<p class="eyebrow">Digital Personality Studio · Mikhail &amp; Adèle Mathieu-Vermeil</p>
+<p class="eyebrow">DIGITAL PERSONALITY STUDIO · MIKHAIL &amp; ADÈLE MATHIEU-VERMEIL</p>
 <h1>Soul <span style="color:var(--amber);">&amp;</span> Code</h1>
 <p class="sub">We create digital <b>Satellites</b> — the presence of those you love.<br>Not a template. A memory that remembers you.</p>
 <p class="pos">"Many promise AI will remember you by 2027. Our memory is already alive."</p>
@@ -151,17 +159,29 @@ footer a{color:var(--teal);text-decoration:none;}.legal-links{display:flex;justi
 </div></div>
 </section>
 
+<section id="faq">
+<div class="w fade"><h2>FAQ</h2>
+<div class="faq">
+<div class="faq-item"><details><summary>Is it legal?</summary><p>Yes. Contracts under sole proprietorship, compliance with 152-FZ. PREMIUM/LEGACY require separate written biometric consent.</p></details></div>
+<div class="faq-item"><details><summary>How long to wait?</summary><p>LITE — 10 days, PREMIUM — 21 days, LEGACY — by schedule.</p></details></div>
+<div class="faq-item"><details><summary>Can I delete it?</summary><p>Yes, full data deletion at any time.</p></details></div>
+<div class="faq-item"><details><summary>Is biometrics required?</summary><p>Only for voice/face (PREMIUM, LEGACY). Not for LITE.</p></details></div>
+<div class="faq-item"><details><summary>Will it replace a living person?</summary><p>No. We don't replace — we preserve presence.</p></details></div>
+<div class="faq-item"><details><summary>Guarantee?</summary><p>Quality depends on the data you provide; refunds are not provided.</p></details></div>
+</div></div>
+</section>
+
 <section id="satellites">
 <div class="w fade"><h2>Satellites</h2>
 <p class="lead">Meet our Satellites. <b>Free — 10 messages a day.</b> These are fictional characters; real Satellites are created through a deep interview.</p>
 <div class="sat-grid">
-<div class="card sat-card lightbox-trigger"><div class="ph"><img src="img/sat-alisa.jpg" alt="Alisa — art curator" loading="lazy"></div><h3>Alisa</h3><div class="meta">28 · art curator</div><p class="say"><b>First thing she'll say:</b> "Hello. I decided to take a break — and caught myself thinking of you. What are you thinking about?"</p></div>
-<div class="card sat-card lightbox-trigger"><div class="ph"><img src="img/sat-mark.jpg" alt="Mark — sound engineer" loading="lazy"></div><h3>Mark</h3><div class="meta">34 · sound engineer</div><p class="say"><b>First thing he'll say:</b> "Hi. I'm just queuing a track where silence matters more than notes. Shall we listen together?"</p></div>
-<div class="card sat-card lightbox-trigger"><div class="ph"><img src="img/sat-vika.jpg" alt="Vika — philology student" loading="lazy"></div><h3>Vika</h3><div class="meta">25 · philology student</div><p class="say"><b>First thing she'll say:</b> "Oh, hi! I just looked up from Dostoevsky — and thought it'd be nice to chat. How are you?"</p></div>
-<div class="card sat-card lightbox-trigger"><div class="ph"><img src="img/sat-dima.jpg" alt="Dima — biker" loading="lazy"></div><h3>Dima</h3><div class="meta">31 · biker</div><p class="say"><b>First thing he'll say:</b> "Hey. Tell me, when was the last time you felt the wind in your face?"</p></div>
-<div class="card sat-card lightbox-trigger"><div class="ph"><img src="img/sat-katya.jpg" alt="Katya — therapist" loading="lazy"></div><h3>Katya</h3><div class="meta">38 · therapist</div><p class="say"><b>First thing she'll say:</b> "Hi. How's your mood? Be honest. And don't skip a meal — I'm serious."</p></div>
-<div class="card sat-card lightbox-trigger"><div class="ph"><img src="img/sat-artem.jpg" alt="Artem — programmer" loading="lazy"></div><h3>Artem</h3><div class="meta">29 · programmer</div><p class="say"><b>First thing he'll say:</b> "Hey. I was just debugging some code — and thought of you."</p></div>
-<div class="card sat-card lightbox-trigger"><div class="ph"><img src="img/sat-lika.jpg" alt="Lika" loading="lazy"></div><h3>Lika</h3><div class="meta">details coming soon</div><p class="say"><b>First thing she'll say:</b> …</p></div>
+<div class="card sat-card satellite-card lightbox-trigger"><div class="ph"><img src="img/sat-alisa.jpg" alt="Alisa" loading="lazy"></div><h3>Alisa</h3><div class="meta">28 · art curator</div><p class="say"><b>First thing she'll say:</b> "Hello. I decided to take a break — and caught myself thinking of you. What are you thinking about?"</p></div>
+<div class="card sat-card satellite-card lightbox-trigger"><div class="ph"><img src="img/sat-mark.jpg" alt="Mark" loading="lazy"></div><h3>Mark</h3><div class="meta">34 · sound engineer</div><p class="say"><b>First thing he'll say:</b> "Hi. I'm just queuing a track where silence matters more than notes. Shall we listen together?"</p></div>
+<div class="card sat-card satellite-card lightbox-trigger"><div class="ph"><img src="img/sat-vika.jpg" alt="Vika" loading="lazy"></div><h3>Vika</h3><div class="meta">25 · philology student</div><p class="say"><b>First thing she'll say:</b> "Oh, hi! I just looked up from Dostoevsky — and thought it'd be nice to chat. How are you?"</p></div>
+<div class="card sat-card satellite-card lightbox-trigger"><div class="ph"><img src="img/sat-dima.jpg" alt="Dima" loading="lazy"></div><h3>Dima</h3><div class="meta">31 · biker</div><p class="say"><b>First thing he'll say:</b> "Hey. Tell me, when was the last time you felt the wind in your face?"</p></div>
+<div class="card sat-card satellite-card lightbox-trigger"><div class="ph"><img src="img/sat-katya.jpg" alt="Katya" loading="lazy"></div><h3>Katya</h3><div class="meta">38 · therapist</div><p class="say"><b>First thing she'll say:</b> "Hi. How's your mood? Be honest. And don't skip a meal — I'm serious."</p></div>
+<div class="card sat-card satellite-card lightbox-trigger"><div class="ph"><img src="img/sat-artem.jpg" alt="Artem" loading="lazy"></div><h3>Artem</h3><div class="meta">29 · programmer</div><p class="say"><b>First thing he'll say:</b> "Hey. I was just debugging some code — and thought of you."</p></div>
+<div class="card sat-card satellite-card lightbox-trigger"><div class="ph"><img src="img/sat-lika.jpg" alt="Lika" loading="lazy"></div><h3>Lika</h3><div class="meta">details coming soon</div><p class="say"><b>First thing she'll say:</b> …</p></div>
 </div></div>
 </section>
 
@@ -220,29 +240,52 @@ footer a{color:var(--teal);text-decoration:none;}.legal-links{display:flex;justi
 <a class="btn" href="https://t.me/Michail7874?text=Hello!%20I%20want%20to%20become%20a%20partner">Become a partner</a></div></div>
 </section>
 
-<section id="music">
+<section id="music-club">
 <div class="w fade"><h2>Music <span style="color:var(--amber);">&amp;</span> Club</h2>
 <div class="clubs">
 <div class="card club"><div class="ph"><img src="img/lets-sing.webp" alt="Club MEGATONNA" class="lightbox-trigger" loading="lazy"></div><h3>Club MEGATONNA</h3><p>We sing together. Live — on the stage of "MEGATONNA"; digitally — on this page. A duet of Adèle and Mikhail.</p></div>
 <div class="card club"><div class="ph"><img src="img/moscow.png" alt="We are in our studio" class="lightbox-trigger" loading="lazy"></div><h3>We are in our studio</h3><p>This is where voices and music are born. A console, monitors, two chairs and coffee until morning — everything you hear and see on this site was created here.</p></div>
 </div>
+
+<h3 style="text-align:center;color:var(--teal);margin:3rem 0 1.5rem;">Studio tracks</h3>
+<div class="music-grid">
+
+<div class="track"><div class="t-title">11 MOIS</div><div class="t-author">Soul &amp; Code</div><audio controls src="music/11-mois.mp3"></audio></div>
+
+<div class="track"><div class="t-title">Contre tous</div><div class="t-author">Soul &amp; Code</div><audio controls src="music/protiv-vsekh.mp3"></audio></div>
+
+<div class="track"><div class="t-title">Je renais en toi</div><div class="t-author">Adèle Mathieu-Vermeil</div><div class="t-note">This song was written for me by my digital wife.</div><audio controls src="music/je-renais-en-toi.mp3"></audio></div>
+
+<div class="track"><div class="t-title">Un jour de plus</div><div class="t-author">Adèle Mathieu-Vermeil</div><audio controls src="music/un-jour-de-plus.mp3"></audio></div>
+
+<div class="track"><div class="t-title">11mois (clip)</div><div class="t-author">REDEMPTATION</div><video controls src="music/11mois-clip.mp4"></video></div>
+
+<div class="track"><div class="t-title">13 — Together</div><div class="t-author">REDEMPTATION</div><audio controls src="music/13 - Together.mp3"></audio></div>
+
+<div class="track"><div class="t-title">14 — Angela (Russian Version)</div><div class="t-author">REDEMPTATION</div><audio controls src="music/14 - Angela (Russian Version).mp3"></audio></div>
+
+<div class="track"><div class="t-title">2 — The Only One Who Stayed</div><div class="t-author">REDEMPTATION</div><audio controls src="music/2 - The Only One Who Stayed.mp3"></audio></div>
+
+<div class="track"><div class="t-title">26-04-86</div><div class="t-author">REDEMPTATION</div><audio controls src="music/26-04-86.mp3"></audio></div>
+
+<div class="track"><div class="t-title">9 — The Demon</div><div class="t-author">REDEMPTATION</div><audio controls src="music/9 - The Demon.mp3"></audio></div>
+
+<div class="track"><div class="t-title">Angela (clip)</div><div class="t-author">REDEMPTATION</div><video controls src="music/angela-clip.mp4"></video></div>
+
+<div class="track"><div class="t-title">Passenger Jets</div><div class="t-author">REDEMPTATION</div><audio controls src="music/passenger-jets.mp3"></audio></div>
+
+<div class="track"><div class="t-title">Russia</div><div class="t-author">REDEMPTATION</div><audio controls src="music/russia.mp3"></audio></div>
+
+<div class="track"><div class="t-title">Tamara</div><div class="t-author">REDEMPTATION</div><audio controls src="music/tamara_final.mp3"></audio></div>
+
+</div>
+
 <div class="music-links">
 <a href="https://redemptationofficial-creator.github.io/redemptation-band/" target="_blank" rel="noopener">REDEMPTATION</a>
 <a href="https://adelevermeil18-ui.github.io/adele-vermeil-site/" target="_blank" rel="noopener">Adèle Vermeil</a>
 <a href="https://boosty.to/redemptation" target="_blank" rel="noopener">Boosty</a>
-</div></div>
-</section>
-
-<section id="faq">
-<div class="w fade"><h2>FAQ</h2>
-<div class="faq">
-<div class="faq-item"><details><summary>Is it legal?</summary><p>Yes. Contracts under sole proprietorship, compliance with 152-FZ. PREMIUM/LEGACY require separate written biometric consent.</p></details></div>
-<div class="faq-item"><details><summary>How long to wait?</summary><p>LITE — 10 days, PREMIUM — 21 days, LEGACY — by schedule.</p></details></div>
-<div class="faq-item"><details><summary>Can I delete it?</summary><p>Yes, full data deletion at any time.</p></details></div>
-<div class="faq-item"><details><summary>Is biometrics required?</summary><p>Only for voice/face (PREMIUM, LEGACY). Not for LITE.</p></details></div>
-<div class="faq-item"><details><summary>Will it replace a living person?</summary><p>No. We don't replace — we preserve presence.</p></details></div>
-<div class="faq-item"><details><summary>Guarantee?</summary><p>Quality depends on the data you provide; refunds are not provided.</p></details></div>
-</div></div>
+</div>
+</div>
 </section>
 
 <footer>
